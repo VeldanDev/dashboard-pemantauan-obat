@@ -1,0 +1,145 @@
+/* === Tambahan untuk Landing Page === */
+:root {
+  --mint: #c7f2e3;
+  --teal: #00796b;
+  --light: #f6fbf9;
+  --text: #1b1b1b;
+}
+
+body {
+  background-color: var(--light);
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+}
+
+.text-teal {
+  color: var(--teal);
+}
+
+.logo {
+  background: linear-gradient(135deg, var(--teal), #26a69a);
+  color: white;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-right: 8px;
+}
+
+.feature-box {
+  border-radius: 10px;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 121, 107, 0.15);
+}
+
+footer {
+  background: #eafaf5;
+}
+
+/* ========================= */
+/* AUTH PAGES (LOGIN/REGISTER) */
+/* ========================= */
+.auth-page {
+  background: linear-gradient(180deg, #f6fbf9, #dff7f3);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Inter, sans-serif;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 380px;
+  padding: 20px;
+}
+
+.auth-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  padding: 32px;
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+.auth-card .logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  margin: 0 auto 12px;
+  background: linear-gradient(135deg, #00796b, #26a69a);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.auth-card h2 {
+  color: #00796b;
+  margin-bottom: 4px;
+}
+
+.auth-card .muted {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  color: #00796b;
+  margin-bottom: 4px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d7ede8;
+  font-size: 14px;
+}
+
+.btn.full {
+  width: 100%;
+  background: #00796b;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn.full:hover {
+  background: #26a69a;
+}
+
+.small-text {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.small-text a {
+  color: #00796b;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

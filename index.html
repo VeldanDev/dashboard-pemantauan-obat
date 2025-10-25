@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Pemantauan Penyimpanan Obat</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --teal: #00796b;
+      --teal-light: #26a69a;
+      --mint: #e9f8f4;
+      --text-muted: #6b7280;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: #f6fbf9;
+      color: #063;
+      scroll-behavior: smooth;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: linear-gradient(90deg, var(--teal), var(--teal-light));
+      transition: background 0.3s ease;
+    }
+    .navbar-brand {
+      color: #fff !important;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .navbar .logo {
+      background: #fff;
+      color: var(--teal);
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .navbar-nav .nav-link {
+      color: #fff !important;
+      margin-left: 10px;
+      font-weight: 500;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #e0f2f1 !important;
+    }
+
+    /* ===== HERO / CAROUSEL ===== */
+    .carousel-item img {
+      height: 480px;
+      object-fit: cover;
+      filter: brightness(0.9);
+    }
+    .carousel-caption {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    /* ===== ABOUT ===== */
+    #about {
+      background-color: #fff;
+    }
+
+    /* ===== FEATURE BOX ===== */
+    .feature-box {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ===== DASHBOARD DEMO ===== */
+    #demo canvas {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      padding: 10px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: var(--mint);
+      border-top: 1px solid #d0ede6;
+    }
+
+    @media (max-width: 768px) {
+      .carousel-item img {
+        height: 320px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <span class="logo">Rx</span> 🩺 Dashboard Pemantauan Penyimpanan Obat
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Fitur</a></li>
+        <li class="nav-item"><a class="nav-link" href="#demo">Cuplikan</a></li>
+        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO / CAROUSEL ===== -->
+<section class="hero mt-5 pt-4">
+  <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="img/carousel1.jpg" class="d-block w-100" alt="obat">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Pantau Kondisi Obat Secara Real-Time</h5>
+          <p>Dengan sistem IoT berbasis web modern</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/carousel2.jpg" class="d-block w-100" alt="penyimpanan">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Notifikasi Otomatis ke WhatsApp</h5>
+          <p>Dapatkan peringatan cepat saat suhu melebihi batas</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/carousel3.jpg" class="d-block w-100" alt="dashboard">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Visualisasi Data & Ekspor Log</h5>
+          <p>Data tersimpan rapi dan mudah diakses</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="py-5 bg-white">
+  <div class="container text-center" data-aos="fade-up">
+    <h2 class="fw-bold text-teal mb-3">Tentang Sistem</h2>
+    <p class="lead text-muted">Sistem ini membantu apotek dan rumah sakit memantau suhu serta kelembapan ruang penyimpanan obat secara real-time menggunakan teknologi Internet of Things (IoT).</p>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section id="features" class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-bold text-teal mb-4" data-aos="fade-up">Fitur Utama</h2>
+    <div class="row g-4">
+      <div class="col-md-3" data-aos="zoom-in">
+        <div class="feature-box p-4 shadow-sm h-100">
+          <h5>🌡️ Monitoring Real-Time</h5>
+          <p class="text-muted">Pantau suhu & kelembapan langsung dari browser Anda.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100">
+        <div class="feature-box p-4 shadow-sm h-100">
+          <h5>💬 Notifikasi WhatsApp</h5>
+          <p class="text-muted">Peringatan otomatis saat suhu/kelembapan melebihi ambang batas.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200">
+        <div class="feature-box p-4 shadow-sm h-100">
+          <h5>📊 Ekspor Log Data</h5>
+          <p class="text-muted">Unduh riwayat data sensor dalam format CSV.</p>
+        </div>
+      </div>
+      <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300">
+        <div class="feature-box p-4 shadow-sm h-100">
+          <h5>🖥️ Dashboard Interaktif</h5>
+          <p class="text-muted">Visualisasi suhu dan kelembapan secara real-time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DASHBOARD DEMO ===== -->
+<section id="demo" class="py-5 bg-white">
+  <div class="container text-center" data-aos="fade-up">
+    <h2 class="fw-bold text-teal mb-4">Cuplikan Dashboard</h2>
+    <p class="text-muted mb-4">Simulasi tampilan interaktif dari Dashboard Pemantauan Obat</p>
+    <canvas id="chartDemo" width="400" height="180"></canvas>
+    <p class="text-muted small mt-3">Data diperbarui setiap 5 detik (simulasi)</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="py-4 text-center">
+  <p class="mb-0 text-muted small">
+    © 2025 Dashboard Pemantauan Penyimpanan Obat — v1.0<br>
+    Developed by <strong>Veldanaditya</strong> | Desain hijau mint khas apotek
+  </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  AOS.init();
+
+  // Simulasi Chart.js
+  const ctx = document.getElementById('chartDemo');
+  const labels = ['10:00', '10:05', '10:10', '10:15', '10:20'];
+  const suhu = [24, 25, 26, 25, 27];
+  const lembab = [56, 58, 60, 59, 57];
+
+  const chart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: 'Suhu (°C)',
+          data: suhu,
+          borderColor: '#00796b',
+          backgroundColor: 'rgba(0,121,107,0.1)',
+          tension: 0.4
+        },
+        {
+          label: 'Kelembapan (%)',
+          data: lembab,
+          borderColor: '#26a69a',
+          backgroundColor: 'rgba(38,166,154,0.1)',
+          tension: 0.4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom' } },
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+
+  // Update data setiap 5 detik
+  setInterval(() => {
+    const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    labels.push(now);
+    suhu.push(23 + Math.random() * 7);
+    lembab.push(50 + Math.random() * 10);
+    if (labels.length > 8) {
+      labels.shift();
+      suhu.shift();
+      lembab.shift();
+    }
+    chart.update();
+  }, 5000);
+</script>
+
+</body>
+</html>

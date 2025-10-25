@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Dashboard Penyimpanan Obat</title>
+  <style>
+    body {
+      background: linear-gradient(180deg, #f6fbf9, #dff7f3);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+    }
+    .card {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      text-align: center;
+      width: 350px;
+      animation: fadeIn 0.6s ease;
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #00796b, #26a69a);
+      border-radius: 12px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin: 0 auto 12px;
+      font-weight: bold;
+    }
+    h2 { color: #00796b; margin-bottom: 6px; }
+    p { color: #6b7280; font-size: 14px; margin-bottom: 24px; }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #cde9e4;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      background: #00796b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #26a69a; }
+    .link { margin-top: 10px; font-size: 13px; }
+    a { color: #00796b; text-decoration: none; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">Rx</div>
+    <h2>Masuk</h2>
+    <p>Masukkan kredensial Anda untuk melanjutkan</p>
+
+    <form id="loginForm">
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="password" name="password" placeholder="Kata Sandi" required />
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="link">Belum punya akun? <a href="register.html">Daftar</a></div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const form = e.target;
+      const email = form.email.value.trim();
+      const password = form.password.value.trim();
+
+      try {
+        const res = await fetch("http://localhost:5000/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem("token", data.token);
+          alert("Login berhasil!");
+          window.location.href = "Dashboard.html";
+        } else {
+          alert(data.message);
+        }
+      } catch (err) {
+        alert("Tidak dapat terhubung ke server. Pastikan Node.js berjalan di port 5000.");
+      }
+    });
+  </script>
+</body>
+</html>

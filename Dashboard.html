@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard Pemantauan Penyimpanan Obat</title>
+  <style>
+    :root{
+      --bg:#f6fbf9; /* very light mint */
+      --card:#ffffff;
+      --accent:#00796b; /* teal/green pharmacy */
+      --accent-2:#26a69a; 
+      --muted:#6b7280;
+      --danger:#e53935; /* red */
+      --success:#2e7d32; /* deep green */
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 6px 18px rgba(13,24,20,0.08);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#eef7f5);color:#063;min-height:100vh}
+    header{padding:20px 28px;display:flex;align-items:center;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:var(--shadow)}
+    h1{font-size:18px;margin:0}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    .container{max-width:1100px;margin:18px auto;padding:0 20px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+
+    /* Cards */
+    .card{background:var(--card);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+    .span-4{grid-column:span 4}
+    .span-8{grid-column:span 8}
+    .span-12{grid-column:span 12}
+
+    .stat{display:flex;flex-direction:column;gap:8px}
+    .stat .value{font-size:28px;font-weight:700}
+    .stat .label{font-size:12px;color:var(--muted)}
+
+    .status-led{display:inline-flex;align-items:center;gap:8px}
+    .led{width:12px;height:12px;border-radius:50%;box-shadow:0 0 6px rgba(0,0,0,0.08)}
+    .led.ok{background:var(--success);box-shadow:0 0 8px rgba(46,125,50,0.28)}
+    .led.warn{background:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,0.18)}
+    .led.err{background:var(--danger);box-shadow:0 0 10px rgba(229,57,53,0.2)}
+
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    button.btn{border:0;padding:10px 12px;border-radius:8px;background:var(--accent);color:white;cursor:pointer}
+    button.ghost{background:transparent;border:1px solid #e6f2ef;color:var(--accent);}
+
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #eef3f2}
+    th{font-size:12px;color:var(--muted)}
+
+    .small{font-size:12px;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:900px){
+      .span-4,.span-8{grid-column:span 12}
+      header{padding:14px}
+      .logo{width:44px;height:44px}
+    }
+
+    /* footer */
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:12px}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">Rx</div>
+      <div>
+        <h1>Dashboard Pemantauan Penyimpanan Obat</h1>
+        <p class="lead">Monitoring suhu & kelembapan • Notifikasi WhatsApp • Ekspor log CSV</p>
+      </div>
+    </div>
+    <div style="margin-left:auto" class="small">Status koneksi: <span id="connStatus">—</span></div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <!-- left: quick stats -->
+      <div class="card span-4">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="small">Suhu Saat Ini</div>
+            <div class="value" id="tempVal">-- °C</div>
+            <div class="small">Kelembapan: <span id="humVal">-- %</span></div>
+          </div>
+          <div style="text-align:right">
+            <div class="status-led"><div id="led" class="led ok"></div><div class="small" id="ledLabel">Normal</div></div>
+            <div style="height:10px"></div>
+            <div class="small">Terakhir: <span id="lastUpdated">—</span></div>
+          </div>
+        </div>
+        <hr style="margin:12px 0;border:none;border-top:1px solid #eef6f4">
+        <div class="controls">
+          <button class="btn" onclick="sendTestNotification()">Kirim Notifikasi (WhatsApp)</button>
+          <button class="ghost" onclick="downloadCSV()">Ekspor CSV</button>
+        </div>
+      </div>
+
+      <!-- middle: chart / placeholder -->
+      <div class="card span-8">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><strong>Grafik (Preview)</strong><div class="small">Perkembangan suhu & kelembapan</div></div>
+          <div class="small">Ambang: Suhu <span id="thresholdTemp">25</span>°C • Humidity <span id="thresholdHum">60</span>%</div>
+        </div>
+        <div style="height:220px;margin-top:12px;border-radius:8px;background:linear-gradient(180deg,#ffffff, #f3faf9);display:flex;align-items:center;justify-content:center;color:var(--muted)">Grafik Placeholder — bisa diintegrasikan dengan Chart.js</div>
+      </div>
+
+      <!-- history table -->
+      <div class="card span-12">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div><strong>Riwayat Pembacaan</strong><div class="small">Data terakhir yang tercatat pada sistem</div></div>
+          <div class="small">Jumlah entri: <span id="rowCount">0</span></div>
+        </div>
+        <div style="overflow:auto;max-height:260px">
+          <table id="historyTable">
+            <thead>
+              <tr><th>Waktu</th><th>Suhu (°C)</th><th>Kelembapan (%)</th><th>Status</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card span-4">
+        <strong>Pengaturan Ambang</strong>
+        <div class="small">Atur batas suhu dan kelembapan</div>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+          <label class="small">Suhu maksimal (°C)<input id="inTemp" type="number" value="25" style="width:100%;padding:8px;border-radius:6px;border:1px solid #e6f2ef"></label>
+          <label class="small">Kelembapan maksimal (%)<input id="inHum" type="number" value="60" style="width:100%;padding:8px;border-radius:6px;border:1px solid #e6f2ef"></label>
+          <button class="btn" onclick="saveThresholds()">Simpan</button>
+        </div>
+      </div>
+
+      <div class="card span-8">
+        <strong>Log Notifikasi</strong>
+        <div class="small" style="margin-bottom:8px">Riwayat pesan yang dikirim (WhatsApp)</div>
+        <div style="overflow:auto;max-height:180px">
+          <table style="width:100%">
+            <thead><tr><th>Waktu</th><th>Pesan</th></tr></thead>
+            <tbody id="notifLog"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>Template UI untuk dashboard apotek • Warna dirancang ramah medis (hijau-teal) • Anda dapat mengganti grafik dengan Chart.js</footer>
+  </main>
+
+  <script>
+    // Simulasi data dan fungsi dasar: gantikan dengan koneksi nyata ke server
+    const history = [];
+    let thresholds = {temp:25, hum:60};
+
+    function nowStr(){
+      return new Date().toLocaleString('id-ID');
+    }
+
+    function pushReading(t,h){
+      const status = (t>thresholds.temp || h>thresholds.hum) ? (t>thresholds.temp? 'Panas':'Lembap') : 'Normal';
+      const entry = {time: nowStr(), temp: t.toFixed(1), hum: h.toFixed(1), status};
+      history.unshift(entry);
+      if(history.length>100) history.pop();
+      renderHistory();
+      updateMain(entry);
+      if(status!=='Normal') triggerNotification(entry);
+    }
+
+    function renderHistory(){
+      const tbody = document.querySelector('#historyTable tbody');
+      tbody.innerHTML='';
+      history.forEach(r=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${r.time}</td><td>${r.temp}</td><td>${r.hum}</td><td>${r.status}</td>`;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('rowCount').textContent = history.length;
+    }
+
+    function updateMain(entry){
+      document.getElementById('tempVal').textContent = entry.temp + ' °C';
+      document.getElementById('humVal').textContent = entry.hum + ' %';
+      document.getElementById('lastUpdated').textContent = entry.time;
+      const led = document.getElementById('led');
+      const lbl = document.getElementById('ledLabel');
+      if(entry.status==='Normal') { led.className='led ok'; lbl.textContent='Normal'; }
+      else if(entry.status==='Panass' || entry.status==='Panass') { led.className='led err'; lbl.textContent='Panas'; }
+      else { led.className='led warn'; lbl.textContent='Awas'; }
+      document.getElementById('connStatus').textContent = 'Terhubung';
+    }
+
+    function triggerNotification(entry){
+      const tb = document.getElementById('notifLog');
+      const tr = document.createElement('tr');
+      const msg = `Peringatan: Suhu ${entry.temp}°C, Kelembapan ${entry.hum}% pada ${entry.time}`;
+      tr.innerHTML = `<td>${entry.time}</td><td>${msg}</td>`;
+      tb.prepend(tr);
+      // Note: in real system, call server endpoint to send WhatsApp message
+      console.log('-> trigger notification', msg);
+    }
+
+    function sendTestNotification(){
+      const msg = `Test notifikasi dari Dashboard Penyimpanan Obat pada ${nowStr()}`;
+      const tb = document.getElementById('notifLog');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${nowStr()}</td><td>${msg}</td>`;
+      tb.prepend(tr);
+      alert('Fungsi test: akan memanggil server untuk mengirim pesan WhatsApp (simulasi)');
+    }
+
+    function saveThresholds(){
+      const t = parseFloat(document.getElementById('inTemp').value)||25;
+      const h = parseFloat(document.getElementById('inHum').value)||60;
+      thresholds.temp = t; thresholds.hum = h;
+      document.getElementById('thresholdTemp').textContent = t;
+      document.getElementById('thresholdHum').textContent = h;
+      alert('Ambang tersimpan');
+    }
+
+    function downloadCSV(){
+      if(history.length===0){ alert('Belum ada data untuk diekspor'); return; }
+      const rows = [['Waktu','Suhu','Kelembapan','Status'],...history.map(h=>[h.time,h.temp,h.hum,h.status])];
+      let csv = rows.map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');
+      const blob = new Blob([csv],{type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='log_penyimpanan_obat.csv'; a.click(); URL.revokeObjectURL(url);
+    }
+
+    // Simulasi pembacaan setiap 6 detik
+    setInterval(()=>{
+      const t = 20 + Math.random()*10; // 20-30
+      const h = 40 + Math.random()*30; // 40-70
+      pushReading(t,h);
+    },6000);
+
+    // inisialisasi
+    document.getElementById('connStatus').textContent='Terhubung';
+  </script>
+</body>
+</html>
